@@ -1,3 +1,3 @@
 # Sprint inception
-### Producto backlog
+### Product backlog
 * [Product Backlog](PBL)
