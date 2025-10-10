@@ -1,8 +1,9 @@
 #### Inicio
 * [Inception](Inception)
 -----------
-#### Documentación para usuarios
+#### Sprints
 * [Sprint 1](Sprint-1)
 * [Sprint 2](Sprint-2)
+* [Sprint 3](Sprint-3)
 -----------
 
