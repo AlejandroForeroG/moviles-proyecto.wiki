@@ -1,4 +1,5 @@
 # Product backlog
+1 ptHU  = 2 hora 
 
 | Identificador | Nombre | Descripción | Responsable | Puntos de historia de usuario | sprint |
 |---|---|---|---|---|---|
