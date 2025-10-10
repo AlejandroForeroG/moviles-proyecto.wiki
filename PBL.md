@@ -9,5 +9,5 @@
 | [HU10](HU10) | Agregar artistas favoritos | Como coleccionista quiero agregar mis artistas favoritos para que los demás usuarios conozcan mis gustos musicales | [Alejandro Forero](https://github.com/AlejandroForeroG)  | 2 | 2 |
 | [HU03](HU03) | Consultar el listado de artistas | Como usuario visitante quiero ver el listado de artistas para escoger lo que más me interesen |[Alejandro Forero](https://github.com/AlejandroForeroG) | 3 | 2 |
 | [HU04](HU04) | Consultar la información detallada de un artista | Como usuario visitante quiero ver el detalle de un artista para ampliar la información sobre él | [David Rodríguez](https://github.com/darodriguezv12) | 3 | 3 |
-| [HU15](HU15) | Agregar un álbum a un artista | Como coleccionista quiero agregar un álbum a un artista para actualizar su información |  | 2 | 3 |
-| [HU09](HU09) | Comentar un álbum | Como coleccionista quiero comentar un álbum para dar a conocer mi opinión |  | 2 | 3 |
+| [HU15](HU15) | Agregar un álbum a un artista | Como coleccionista quiero agregar un álbum a un artista para actualizar su información |[Juan Sánchez](https://github.com/jussanchezt)  | 2 | 3 |
+| [HU09](HU09) | Comentar un álbum | Como coleccionista quiero comentar un álbum para dar a conocer mi opinión |[Juan Sánchez](https://github.com/jussanchezt)  | 2 | 3 |
