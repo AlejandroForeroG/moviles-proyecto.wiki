@@ -1,18 +1,8 @@
 #### Inicio
-* [Inicio](Home)
+* [Inception](Inception)
 -----------
 #### Documentación para usuarios
-* [Documentación](Documentación-para-usuarios)
+* [Sprint 1](Sprint-1)
+* [Sprint 2](Sprint-2)
 -----------
-#### Requerimientos
-* [Requerimientos](Requerimientos)
------------
-### Seguimiento y Control
-* [Seguimiento y Control](Seguimiento-y-Control)
------------
-### Estrategia de Arquitectura General
-* [Estrategia de Arquitectura General](Estrategia-de-Arquitectura-General)
-------------
-### Identificación de riesgos
-* [Identificación de riesgos](Identificación-de-riesgos)
 
