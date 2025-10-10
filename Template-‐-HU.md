@@ -5,6 +5,6 @@
 | Nombre                  |             | 
 | Descripción             | | 
 | Criterios de aceptación | |
+|Tareas asociadas| |
 | Mockups                 | | 
 | Autor                   | | 
-
