@@ -12,3 +12,6 @@
 ## Actas de reunión semanal
 * [semana 1](https://docs.google.com/document/d/1Im6KKr5VxR63Lj-mgu2IB7e8aYLd8DyD-kVq0ME-jG0/edit?usp=sharing)
 * [semana 2](https://docs.google.com/document/d/1cZ-_YUgdZVEgWa7S7NbDPYFBVpIqQknWqucPdDRbQu4/edit?usp=sharing)
+
+## Retrospectivas
+* [Retrospectiva 1](https://drive.google.com/file/d/1QFk78-D80ZjKVbduw71GCt75eKRvdlkz/view)
