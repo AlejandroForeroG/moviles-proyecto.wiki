@@ -127,7 +127,8 @@ Pasos:
 Esperado:
 
 1. Muestra mensajes de error en las 6 entradas obligatorias.
-2. CreateAlbumInstrumentedTest.createAlbumAddsAlbumToListAndShowsCoverPreview
+
+#### `CreateAlbumInstrumentedTest.createAlbumAddsAlbumToListAndShowsCoverPreview`
 
 Pasos:
 1. Guardar `COLECCIONISTA`, abrir pantalla de creación.
