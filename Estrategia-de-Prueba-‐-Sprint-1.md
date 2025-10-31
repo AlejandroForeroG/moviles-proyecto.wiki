@@ -144,3 +144,9 @@ Esperado:
 #### (Robolectric)
 
 **Se realizaron pruebas implementando la misma funcionalidad de Espresso pero a nivel de JVM esto con el fin de poder ejecutarlas desde git Actions.**
+
+## TNT (Técnicas, Niveles y Tipos) de pruebas
+
+|   |   |   |
+|---|---|---|
+|   |   |   |
