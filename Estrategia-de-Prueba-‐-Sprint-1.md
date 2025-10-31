@@ -149,5 +149,5 @@ Esperado:
 
 | Nivel  | Tipo  | Técnica  |
 |---|---|---|
-| Unitarias  |   |   |
-| Sistema  |   |   |
+| Unitarias  | Positiva, Funcionales, Caja gris | Robolectric + HiltTestApplication  |
+| Sistema  | Positivas, Funcionales, Caja negra  | Espresso + Hilt |
