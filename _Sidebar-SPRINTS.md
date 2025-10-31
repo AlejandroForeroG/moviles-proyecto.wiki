@@ -1,6 +1,7 @@
 ## Home
 * [Home](Home)
 * [Product Backlog](PBL)
+* [Diseño Arquitectónico](DA)
 
 -----------
 ## Sprints
