@@ -147,6 +147,7 @@ Esperado:
 
 ## TNT (Técnicas, Niveles y Tipos) de pruebas
 
-|   |   |   |
+| Nivel  | Tipo  | Técnica  |
 |---|---|---|
-|   |   |   |
+| Unitarias  |   |   |
+| Sistema  |   |   |
