@@ -7,4 +7,4 @@
 <img width="829" height="754" alt="Diagramas móviles - paquetes" src="https://github.com/user-attachments/assets/60223e08-8153-4bcb-9b12-48e0da8d0f85" />
 
 ## Diagrama de componentes
-<img width="2826" height="1049" alt="Diagramas móviles - Componentes (2)" src="https://github.com/user-attachments/assets/5acd542b-0f1f-4054-9e17-cdca99f1f975" />
+<img width="826" height="1049" alt="Diagramas móviles - Componentes (2)" src="https://github.com/user-attachments/assets/5acd542b-0f1f-4054-9e17-cdca99f1f975" />
