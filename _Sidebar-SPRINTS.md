@@ -10,6 +10,8 @@
   * [Estrategia de pruebas](Estrategia-de-Prueba-%E2%80%90-Sprint-1)
   * [Resultado de la estrategia de pruebas](Resultados-de-la-estrategia-de-pruebas)
 * [Sprint 2](Sprint-2)
+  * [Estrategia de pruebas](Estrategia-de-pruebas-%E2%80%90-Sprint-2)
+  * [Resultado de la estrategia de pruebas](Resultados-de-la-estrategia-de-pruebas-Sprint-2)
 * [Sprint 3](Sprint-3)
 -----------
 
