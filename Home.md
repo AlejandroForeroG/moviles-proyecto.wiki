@@ -20,3 +20,4 @@
 
 ## Retrospectivas
 * [Retrospectiva 1](https://drive.google.com/file/d/1QFk78-D80ZjKVbduw71GCt75eKRvdlkz/view)
+* [Retrospectiva 2](https://drive.google.com/file/d/1RTm8PcqMLcyY1gRouCg5jri5F6Rd07Tw/view)
