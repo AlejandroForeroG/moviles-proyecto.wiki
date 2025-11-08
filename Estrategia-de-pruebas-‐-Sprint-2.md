@@ -1,28 +1,33 @@
-# Estrategia de Prueba
+# Estrategia de Prueba Sprint 2
 
 ## Objetivo
 
 Garantizar que las funcionalidades críticas relacionadas con:
-- [HU01 - Consultar catálogo de álbumes](https://github.com/AlejandroForeroG/moviles-proyecto/wiki/HU01)
-- [HU07 - Crear un álbum](https://github.com/AlejandroForeroG/moviles-proyecto/wiki/HU07)
+- [HU02 - Consultar la información detallada de un álbum](https://github.com/AlejandroForeroG/moviles-proyecto/wiki/HU02)
+
+funcionen correctamente y cumplan con los criterios de aceptación establecidos.
 
 ## Alcance
 
-Pruebas automatizadas ya implementadas en el repositorio:
-- Instrumented (Espresso + Hilt): tests que corren en emulador/dispositivo app/src/androidTest.
-- Unit (Robolectric + HiltTestApplication): tests que corren en JVM app/src/test.
+Pruebas automatizadas implementadas en el repositorio:
+- **Instrumented (Espresso + Hilt)**: tests que corren en emulador/dispositivo `app/src/androidTest`.
+- **Unit (Robolectric + HiltTestApplication)**: tests que corren en JVM `app/src/test`.
 
 ## Componentes de la estrategia
 
-1. Tipos de pruebas
-- Tests instrumentados (Espresso + Hilt): validar UI real en emulador/dispositivo.
-- Tests unitarios con Robolectric + Hilt: validar lógica y navegación en JVM sin emulador.
-2. Fixtures / Stubs
-- TestAlbumModule (existe en app/src/androidTest/.../di/TestAlbumModule.kt y en app/src/test/.../di/TestAlbumModule.kt) — implementa un servicio de API falso con una lista in-memory y comportamiento para getAllAlbums() y createAlbum(...). Esto permite determinismo en los tests.
-3. Entorno
+### 1. Tipos de pruebas
+- **Tests instrumentados (Espresso + Hilt)**: validar UI real en emulador/dispositivo.
+- **Tests unitarios con Robolectric + Hilt**: validar lógica y navegación en JVM sin emulador.
+
+### 2. Fixtures / Stubs
+- **TestAlbumModule** (existe en `app/src/androidTest/.../di/TestAlbumModule.kt` y en `app/src/test/.../di/TestAlbumModule.kt`) — implementa un servicio de API falso con una lista in-memory que incluye datos completos de álbumes para `getAllAlbums()` y `getAlbumById(id)`. Esto permite determinismo en los tests.
+- **Mock de ResponseAlbum**: datos predefinidos con todos los campos requeridos (id, nombre, cover, fecha de lanzamiento, descripción, género, productora).
+
+### 3. Entorno
 - Para instrumented tests: emulador o dispositivo Android.
 - Para unit tests Robolectric: JDK + gradle.
-3. Calidad
+
+### 4. Calidad
 - Build limpio (gradle build).
 - Lint.
 - Tests unitarios (Robolectric) pasan.
@@ -31,123 +36,215 @@ Pruebas automatizadas ya implementadas en el repositorio:
 
 ## Historias de Usuario (HU) cubiertas
 
-### HU01 - Consultar catálogo de álbumes
+### HU02 - Consultar la información detallada de un álbum
 
-Objetivo HU: El usuario puede ver el catálogo de álbumes (lista de posters/nombres) y el comportamiento del FAB según tipo de usuario.
-Tests automatizados implementados:
-`app/src/androidTest/java/com/proyecto/uniandes/vynils/ConsultarCatalogoAlbumInstrumentedTest.kt`
+**Objetivo HU**: El usuario puede acceder a la página de detalle de un álbum para ver toda su información completa y regresar a la lista de álbumes.
+
+**Tests automatizados implementados**:
+
+#### `app/src/androidTest/java/com/proyecto/uniandes/vynils/ConsultarAlbumDetalleTestInstrumentedTest.kt`
+
 **¿Qué valida?**
-- Que, tras guardar un tipo de usuario, la pantalla por defecto es el fragmento álbum (navigation_album).
-- Que el RecyclerView R.id.rv_albums está visible.
-- Que hay exactamente 3 mock-albums al iniciar (con el TestAlbumModule).
-- Verifica nombres específicos: "Buscando América", "Poeta del pueblo", "A Day at the Races".
-- Verifica comportamiento del FAB:
-  - fab_add_album visible para COLECCIONISTA.
-  - fab_add_album oculto para USUARIO.
-- `app/src/test/java/com/proyecto/uniandes/vynils/CreateAlbumTest.kt` (Robolectric) — parte de este test comprueba el conteo del RecyclerView tras creación de un álbum (ver HU07 abajo). También sirve como validación de comportamiento de la UI en JVM.
+- Navegación desde lista de álbumes hacia pantalla de detalle al hacer click en un álbum.
+- Que todos los campos del álbum se muestren correctamente:
+  - Nombre del álbum (`tv_album_name`)
+  - Cover (`iv_album_cover` - imagen visible)
+  - Fecha de lanzamiento (`tv_release_date`)
+  - Descripción (`tv_description`)
+  - Género (`tv_genre`)
+  - Productora (`tv_producer`)
+- Que el botón de retroceso (`ib_back`) funciona correctamente y regresa a la lista de álbumes.
+- Que se puede navegar al detalle de múltiples álbumes correctamente.
+- Que el panel de carga (`loading_panel`) se muestra y oculta adecuadamente.
 
-### HU07 - Crear un álbum
-Objetivo HU: Permitir crear un álbum; validar los campos obligatorios, la navegación al crear, y mostrar vista previa de portada si la URL es válida.
-Tests automatizados implementados:
-Instrumented:
-`app/src/androidTest/java/com/proyecto/uniandes/vynils/CreateAlbumInstrumentedTest.kt`
-- createAlbumFormShowsErrorsWhenFieldsEmpty
-  - Abre pantalla de creación (FAB). Cliquea Crear sin completar; valida errores en cada TextInputLayout:
-  - nombreTextView: "El nombre es obligatorio"
-  - descriptionTextField: "La descripción es obligatoria"
-  - releaseDateTextView: "La fecha de lanzamiento es obligatoria"
-  - urlCoverTextView: "Ingrese una URL válida"
-  - generoTextView: "El género es obligatorio"
-  - disqueraTextView: "La disquera es obligatoria"
-- createAlbumAddsAlbumToListAndShowsCoverPreview
-  - Rellena todos los campos (incluye urlCover con URL válida).
-  - Espera la vista previa de la imagen (coverPreviewImageView) visible.
-  - Crea el álbum y comprueba que el nombre nuevo aparece en la lista de álbumes.
+#### `app/src/test/java/com/proyecto/uniandes/vynils/ConsultarAlbumDetalleTest.kt` (Robolectric)
 
-- `app/src/test/java/com/proyecto/uniandes/vynils/CreateAlbumTest.kt` (Robolectric):
-  - formShowsErrorsWhenFieldsEmpty (Robolectric):
-    - Lanza MainActivity con HiltTestApplication, simula click en FAB, click en Crear, y comprueba directamente los errores en los TextInputLayout (sin Espresso).
-   - createAlbumAddsAlbumToList:
-     - Rellena campos en el Activity (setText en EditText / AutoCompleteTextView), ejecuta btnCrear.performClick() y luego valida que el RecyclerView tiene 4 elementos (3 iniciales + 1 creado) y que el último tiene el nombre esperado.
-
-Estas pruebas permiten validar la lógica de UI y la navegación sin necesidad de emulador.
+**¿Qué valida?**
+- Navegación mediante NavController en JVM.
+- Visualización correcta de datos del álbum sin emulador.
+- Comportamiento del botón de retroceso.
+- Navegación secuencial a través de múltiples álbumes.
 
 ### Para cada test: pasos resumidos y expectativas
-#### `ConsultarCatalogoAlbumInstrumentedTest.albumFragmentIsDisplayedByDefault`
 
-Pasos:
-   1. Guarda usuario `USUARIO` en repo de usuario (fixture).
-   2. Lanza MainActivity.
-   3. Espera (~500ms).
-   4. Verifica NavController apunta a navigation_album.
-   5. Verifica R.id.rv_albums está visible.
+#### `ConsultarAlbumDetalleTestInstrumentedTest.albumDetailFragmentIsOpenedWhenAlbumIsClicked`
 
-Esperado:
-   1. Pantalla inicial es AlbumFragment y la lista de álbumes se muestra.
-
-#### `ConsultarCatalogoAlbumInstrumentedTest.albumsAreLoadedAndDisplayed`
-
-Pasos:
-1. Guarda usuario `USUARIO`.
-2. Lanza MainActivity, espera carga.
-3. Verifica RecyclerView existe, adaptador no es nulo, itemCount == 3.
-4. Verifica nombre "Buscando América" visible.
-
-Esperado:
-1. Los 3 álbumes mock aparecen en la UI (desde TestAlbumModule).
-
-#### `ConsultarCatalogoAlbumInstrumentedTest.verifySpecificAlbumData`
-
-Pasos:
-1. Mismo flujo; comprobar presencia de los 3 títulos.
-
-Esperado:
-Los 3 títulos están visibles en pantalla.
-
-#### `ConsultarCatalogoAlbumInstrumentedTest.fabIsVisibleForColeccionista / fabIsHiddenForUsuario`
-
-Pasos:
-
-1. Guardar userType `COLECCIONISTA` o `USUARIO`.
+**Pasos:**
+1. Guarda usuario `USUARIO` en repo de usuario (fixture).
 2. Lanza MainActivity.
-3. Verificar visibilidad del FAB.
+3. Espera carga de lista (~1000ms).
+4. Hace scroll a posición 0 del RecyclerView.
+5. Click en el primer álbum de la lista.
+6. Espera navegación (~500ms).
+7. Verifica que NavController apunta a `albumDetailFragment`.
 
-Esperado:
-1. FAB visible sólo para `COLECCIONISTA`.
+**Esperado:**
+1. La aplicación navega correctamente a la pantalla de detalle del álbum seleccionado.
 
-#### `CreateAlbumInstrumentedTest.createAlbumFormShowsErrorsWhenFieldsEmpty`
+#### `ConsultarAlbumDetalleTestInstrumentedTest.albumDetailFragmentDisplaysCorrectAlbumData`
 
-Pasos:
+**Pasos:**
+1. Guarda usuario `USUARIO`.
+2. Lanza MainActivity y espera carga (~1000ms).
+3. Hace scroll y click en el primer álbum.
+4. Espera navegación y carga de datos (~1000ms).
+5. Verifica contenido de todos los campos mediante Espresso:
+   - `tv_album_name`: "Buscando América"
+   - `tv_genre`: "Salsa"
+   - `tv_release_date`: "1984-08-01"
+   - `tv_producer`: "Elektra"
+   - `tv_description`: está visible (isDisplayed)
 
-1. Guardar `COLECCIONISTA`, lanzar MainActivity.
-2. Abrir pantalla de creación (FAB).
-3. Pulsar btnCrear sin rellenar.
-4. Verificar errores en TextInputLayout.
+**Esperado:**
+1. Todos los datos del primer álbum mock se muestran correctamente en la UI.
 
-Esperado:
+#### `ConsultarAlbumDetalleTestInstrumentedTest.albumDetailFragmentDisplaysCoverImage`
 
-1. Muestra mensajes de error en las 6 entradas obligatorias.
+**Pasos:**
+1. Guarda usuario `USUARIO`.
+2. Lanza MainActivity y navega a detalle del primer álbum.
+3. Espera navegación y carga (~1000ms).
+4. Verifica que `iv_album_cover` está visible (isDisplayed).
+5. Verifica que `iv_album_cover` tiene visibilidad efectiva VISIBLE.
 
-#### `CreateAlbumInstrumentedTest.createAlbumAddsAlbumToListAndShowsCoverPreview`
+**Esperado:**
+1. La imagen del cover se muestra correctamente en el ImageView.
 
-Pasos:
-1. Guardar `COLECCIONISTA`, abrir pantalla de creación.
-2. Rellenar nombre, description, releaseDate, urlCover (URL válida), genero, disquera.
-3. Esperar la vista previa (coverPreviewImageView) visible.
-4. Pulsar btnCrear.
-5. Esperar navegación y comprobar que el nuevo título aparece en el listado principal.
+#### `ConsultarAlbumDetalleTestInstrumentedTest.backButtonNavigatesBackToAlbumFragment`
 
-Esperado:
-1. Vista previa visible cuando URL válida.
-2. Álbum creado con éxito y listado actualizado (nuevo nombre visible).
+**Pasos:**
+1. Guarda usuario `USUARIO`.
+2. Lanza MainActivity y navega a detalle del primer álbum.
+3. Espera navegación (~500ms).
+4. Verifica que está en `albumDetailFragment`.
+5. Hace click en botón de retroceso (`ib_back`).
+6. Espera navegación de regreso (~500ms).
+7. Verifica que NavController apunta a `navigation_album`.
 
-#### (Robolectric)
+**Esperado:**
+1. El botón de retroceso regresa correctamente a la pantalla de lista de álbumes.
 
-**Se realizaron pruebas implementando la misma funcionalidad de Espresso pero a nivel de JVM esto con el fin de poder ejecutarlas desde git Actions.**
+#### `ConsultarAlbumDetalleTestInstrumentedTest.allAlbumsCanBeViewedIndividually`
+
+**Pasos:**
+1. Guarda usuario `USUARIO`.
+2. Lanza MainActivity y espera carga (~1000ms).
+3. Define datos esperados:
+   - Nombres: ["Buscando América", "Poeta del pueblo", "A Day at the Races"]
+   - Géneros: ["Salsa", "Regional Mexicano", "Rock"]
+4. Para cada uno de los 3 álbumes (índices 0 a 2):
+   - Hace scroll a la posición i
+   - Click en el álbum
+   - Espera carga (~1000ms)
+   - Verifica nombre y género del álbum
+   - Click en botón de retroceso
+   - Espera regreso a lista (~500ms)
+
+**Esperado:**
+1. Se puede navegar exitosamente al detalle de cada uno de los 3 álbumes mock.
+2. Cada álbum muestra su nombre y género correctos.
+3. La navegación de regreso funciona para cada álbum.
+
+#### `ConsultarAlbumDetalleTestInstrumentedTest.loadingPanelIsShownWhileFetchingAlbumDetail`
+
+**Pasos:**
+1. Guarda usuario `USUARIO`.
+2. Lanza MainActivity y navega a detalle del primer álbum.
+3. Espera carga completa (~1000ms).
+4. Verifica estado final de los componentes:
+   - `loading_panel`: visibilidad GONE
+   - `nsv_content`: visibilidad VISIBLE
+
+**Esperado:**
+1. El panel de carga se oculta después de cargar los datos.
+2. El contenido del álbum es visible una vez completada la carga.
+
+#### (Robolectric) `ConsultarAlbumDetalleTest.albumDetailFragmentIsOpenedWhenAlbumIsClicked`
+
+**Pasos:**
+1. Inicializa con HiltTestApplication y guarda usuario `USUARIO`.
+2. Lanza MainActivity con ActivityScenario.
+3. Espera mediante `waitForCondition` hasta que RecyclerView tenga items.
+4. Hace scroll a posición 0 y ejecuta performClick() en la vista del primer item.
+5. Espera mediante `waitForCondition` hasta que NavController apunte a `albumDetailFragment`.
+6. Verifica mediante assertion que el destino actual es `albumDetailFragment`.
+
+**Esperado:**
+1. La navegación al detalle funciona correctamente en JVM sin emulador.
+
+#### (Robolectric) `ConsultarAlbumDetalleTest.albumDetailFragmentDisplaysCorrectAlbumData`
+
+**Pasos:**
+1. Lanza MainActivity, espera items en RecyclerView y navega al detalle.
+2. Espera navegación a `albumDetailFragment`.
+3. Espera mediante `waitForCondition` hasta que `tv_album_name` tenga texto.
+4. Verifica mediante findViewById y assertEquals:
+   - `tv_album_name`: "Buscando América"
+   - `tv_genre`: "Salsa"
+   - `tv_release_date`: "1984-08-01"
+   - `tv_producer`: "Elektra"
+   - `tv_description`: no nulo (assertNotNull)
+
+**Esperado:**
+1. Todos los campos muestran los datos correctos del álbum mock en Robolectric.
+
+#### (Robolectric) `ConsultarAlbumDetalleTest.albumDetailFragmentDisplaysCoverImage`
+
+**Pasos:**
+1. Navega al detalle del primer álbum.
+2. Espera hasta que `iv_album_cover` exista.
+3. Verifica que ImageView no es nulo (assertNotNull).
+4. Verifica que visibilidad es VISIBLE.
+
+**Esperado:**
+1. El ImageView del cover está presente y visible en Robolectric.
+
+#### (Robolectric) `ConsultarAlbumDetalleTest.backButtonNavigatesBackToAlbumFragment`
+
+**Pasos:**
+1. Navega al detalle del primer álbum.
+2. Espera hasta que NavController apunte a `albumDetailFragment`.
+3. Espera hasta que `ib_back` exista.
+4. Ejecuta performClick() en el botón de retroceso.
+5. Espera mediante `waitForCondition` hasta que NavController apunte a `navigation_album`.
+6. Verifica que el destino actual es `navigation_album`.
+
+**Esperado:**
+1. El botón de retroceso navega correctamente de regreso a la lista en Robolectric.
+
+#### (Robolectric) `ConsultarAlbumDetalleTest.allAlbumsCanBeViewedIndividually`
+
+**Pasos:**
+1. Espera hasta que RecyclerView tenga exactamente 3 items.
+2. Define álbumes esperados (mismo arreglo que en instrumented test).
+3. Para cada índice de 0 a 2:
+   - Scroll a posición, click en item
+   - Espera navegación a detalle
+   - Espera que `tv_album_name` tenga texto
+   - Verifica nombre y género con assertEquals (incluye mensaje descriptivo)
+   - Espera hasta que `ib_back` exista
+   - Click en back
+   - Espera regreso a `navigation_album`
+
+**Esperado:**
+1. Los 3 álbumes pueden navegarse secuencialmente en Robolectric.
+2. Cada uno muestra sus datos correctos.
+3. La navegación de ida y vuelta funciona para todos.
+
+#### (Robolectric) `ConsultarAlbumDetalleTest.loadingPanelIsShownWhileFetchingAlbumDetail`
+
+**Pasos:**
+1. Navega al detalle del primer álbum.
+2. Espera hasta que `loading_panel` y `nsv_content` existan.
+3. Espera hasta que `nsv_content` tenga visibilidad VISIBLE.
+4. Verifica que `loading_panel` tiene visibilidad GONE.
+
+**Esperado:**
+1. El estado final muestra contenido visible y loading oculto en Robolectric.
 
 ## TNT (Técnicas, Niveles y Tipos) de pruebas
 
-| Nivel  | Tipo  | Técnica  |
+| Nivel | Tipo | Técnica |
 |---|---|---|
-| Unitarias  | Positiva, Funcionales, Caja gris | Robolectric + HiltTestApplication  |
-| Sistema  | Positivas, Funcionales, Caja negra  | Espresso + Hilt |
+| Unitarias | Positiva, Funcionales, Caja gris | Robolectric + HiltTestApplication |
+| Sistema | Positivas, Funcionales, Caja negra | Espresso + Hilt |
