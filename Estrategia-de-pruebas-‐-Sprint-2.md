@@ -254,7 +254,8 @@ Instrumentadas y Unitarias (Espresso/Robolectric)
 
 - Navega a la pestaña de artistas usando la barra de navegación inferior.
 - Verifica que el fragmento de artistas se muestra y el RecyclerView de artistas es visible.
-`artistsAreLoadedAndDisplayed`
+
+### `artistsAreLoadedAndDisplayed`
 
 - Navega a la pestaña de artistas.
 - Verifica que el RecyclerView está presente y contiene exactamente 3 artistas mock.
