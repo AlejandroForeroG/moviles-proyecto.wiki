@@ -242,6 +242,71 @@ Pruebas automatizadas implementadas en el repositorio:
 **Esperado:**
 1. El estado final muestra contenido visible y loading oculto en Robolectric.
 
+### HU03 - Consultar Catálogo de Artistas
+
+Objetivo: Como usuario visitante quiero explorar el listado de artistas para descubrir artistas y navegar sus álbumes.
+
+Tests automatizados implementados:
+
+Instrumentadas y Unitarias (Espresso/Robolectric)
+
+`artistFragmentIsDisplayedByNavigation`
+
+- Navega a la pestaña de artistas usando la barra de navegación inferior.
+- Verifica que el fragmento de artistas se muestra y el RecyclerView de artistas es visible.
+`artistsAreLoadedAndDisplayed`
+
+- Navega a la pestaña de artistas.
+- Verifica que el RecyclerView está presente y contiene exactamente 3 artistas mock.
+- Comprueba que "Shakira" aparece en la lista.
+
+`verifySpecificArtistsData`
+
+- Navega a la pestaña de artistas.
+- Verifica que los nombres "Shakira", "Juanes" y "Carlos Vives" están presentes en la lista.
+
+`fabIsVisibleForColeccionista`
+
+- Inicia sesión como coleccionista.
+- Navega a la pestaña de artistas.
+- Verifica que el botón flotante (FAB) para agregar artista es visible para coleccionistas.
+
+`fabIsHiddenForUsuario`
+
+- Inicia sesión como usuario regular.
+- Navega a la pestaña de artistas.
+- Verifica que el FAB para agregar artista está oculto para usuarios regulares.
+
+
+### HU10 - Agregar Artistas Favoritos
+
+Objetivo: Como coleccionista quiero poder agregar artistas para que otros vean mis recomendaciones y gustos.
+
+Tests automatizados implementados:
+
+Instrumentadas y Unitarias (Espresso/Robolectric)
+
+`createArtistFormShowsErrorsWhenFieldsEmpty`
+
+- Inicia sesión como coleccionista.
+- Navega a la pestaña de artistas.
+- Abre la pantalla de creación de artista (FAB).
+- Intenta crear un artista con todos los campos vacíos.
+- Verifica que se muestran los mensajes de error en cada campo obligatorio:
+- Nombre: "El nombre es obligatorio"
+- Descripción: "La descripción es obligatoria"
+- Fecha de nacimiento: "La fecha de nacimiento es obligatoria"
+- URL de imagen: "Ingrese una URL válida"
+
+`createArtistAddsArtistToListAndShowsImagePreview`
+
+- Inicia sesión como coleccionista.
+- Navega a la pestaña de artistas.
+- Abre la pantalla de creación de artista (FAB).
+- Completa todos los campos con datos válidos, incluyendo una URL de imagen válida.
+- Verifica que la vista previa de la imagen se muestra correctamente.
+- Crea el artista y comprueba que el nuevo nombre aparece en la lista de artistas.
+
 ## TNT (Técnicas, Niveles y Tipos) de pruebas
 
 | Nivel | Tipo | Técnica |
