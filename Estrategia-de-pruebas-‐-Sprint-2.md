@@ -250,7 +250,7 @@ Tests automatizados implementados:
 
 Instrumentadas y Unitarias (Espresso/Robolectric)
 
-`artistFragmentIsDisplayedByNavigation`
+#### `artistFragmentIsDisplayedByNavigation`
 
 - Navega a la pestaña de artistas usando la barra de navegación inferior.
 - Verifica que el fragmento de artistas se muestra y el RecyclerView de artistas es visible.
@@ -260,18 +260,18 @@ Instrumentadas y Unitarias (Espresso/Robolectric)
 - Verifica que el RecyclerView está presente y contiene exactamente 3 artistas mock.
 - Comprueba que "Shakira" aparece en la lista.
 
-`verifySpecificArtistsData`
+#### `verifySpecificArtistsData`
 
 - Navega a la pestaña de artistas.
 - Verifica que los nombres "Shakira", "Juanes" y "Carlos Vives" están presentes en la lista.
 
-`fabIsVisibleForColeccionista`
+#### `fabIsVisibleForColeccionista`
 
 - Inicia sesión como coleccionista.
 - Navega a la pestaña de artistas.
 - Verifica que el botón flotante (FAB) para agregar artista es visible para coleccionistas.
 
-`fabIsHiddenForUsuario`
+#### `fabIsHiddenForUsuario`
 
 - Inicia sesión como usuario regular.
 - Navega a la pestaña de artistas.
@@ -286,7 +286,7 @@ Tests automatizados implementados:
 
 Instrumentadas y Unitarias (Espresso/Robolectric)
 
-`createArtistFormShowsErrorsWhenFieldsEmpty`
+#### `createArtistFormShowsErrorsWhenFieldsEmpty`
 
 - Inicia sesión como coleccionista.
 - Navega a la pestaña de artistas.
@@ -298,7 +298,7 @@ Instrumentadas y Unitarias (Espresso/Robolectric)
 - Fecha de nacimiento: "La fecha de nacimiento es obligatoria"
 - URL de imagen: "Ingrese una URL válida"
 
-`createArtistAddsArtistToListAndShowsImagePreview`
+#### `createArtistAddsArtistToListAndShowsImagePreview`
 
 - Inicia sesión como coleccionista.
 - Navega a la pestaña de artistas.
