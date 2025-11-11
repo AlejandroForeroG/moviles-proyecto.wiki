@@ -12,6 +12,7 @@
 * [Sprint 2](Sprint-2)
   * [Estrategia de pruebas](Estrategia-de-pruebas-%E2%80%90-Sprint-2)
   * [Resultado de la estrategia de pruebas](Resultados-de-la-estrategia-de-pruebas-Sprint-2)
+  * [Informe de micro-optimizaciones](Informe-de-micro%E2%80%90optimizaciones-con-Android-Lint)
 * [Sprint 3](Sprint-3)
 -----------
 
