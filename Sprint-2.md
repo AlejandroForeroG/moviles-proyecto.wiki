@@ -11,3 +11,7 @@ A continuación se detalla los resultados obtenidos de la estrategia de pruebas.
 # Informe de micro-optimizaciones
 
 [Link](Informe-de-micro%E2%80%90optimizaciones-con-Android-Lint)
+
+# Analisis Perfilamiento
+
+[Link](Analisis-Perfilamiento)
