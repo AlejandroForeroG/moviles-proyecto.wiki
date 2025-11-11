@@ -13,6 +13,22 @@ Pruebas automatizadas implementadas en el repositorio:
 - **Instrumented (Espresso + Hilt)**: tests que corren en emulador/dispositivo `app/src/androidTest`.
 - **Unit (Robolectric + HiltTestApplication)**: tests que corren en JVM `app/src/test`.
 
+## Análisis de desempeño
+
+La aplicación utiliza Hilt como framework de inyección de dependencias, lo cual se evidencia en la anotación `@HiltAndroidApp` en la clase `VynilsApplication`. Esta implementación garantiza una gestión eficiente de las dependencias a lo largo del ciclo de vida de la aplicación, reduciendo el acoplamiento entre componentes y facilitando la inicialización lazy de objetos pesados.
+
+### Manejo de Hilos y Concurrencia
+
+El proyecto implementa Kotlin Coroutines para la gestión de operaciones asíncronas, permitiendo un manejo eficiente de hilos sin bloquear el hilo principal de la UI. Esto es fundamental para las llamadas a la API y consultas a la base de datos, garantizando una experiencia de usuario fluida y responsiva.
+
+### Persistencia de Datos
+
+La aplicación utiliza Room como capa de persistencia local para almacenar los detalles de álbumes previamente consultados. Esta estrategia de caché implementa un patrón de consulta híbrido: primero verifica si los datos existen localmente en Room y, solo si no están disponibles, realiza la petición al API remoto. Esto reduce significativamente el consumo de datos, mejora los tiempos de respuesta y permite funcionalidad offline parcial.
+
+### Carga de Imágenes
+
+Coil se emplea como biblioteca de carga de imágenes, optimizando el consumo de memoria mediante técnicas de caché en disco y memoria, además de realizar el redimensionamiento automático de imágenes según las dimensiones de las vistas. Esto previene OutOfMemoryErrors y mejora el rendimiento general de la interfaz gráfica.
+
 ## Componentes de la estrategia
 
 ### 1. Tipos de pruebas
