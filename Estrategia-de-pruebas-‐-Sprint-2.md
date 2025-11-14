@@ -4,6 +4,8 @@
 
 Garantizar que las funcionalidades críticas relacionadas con:
 - [HU02 - Consultar la información detallada de un álbum](https://github.com/AlejandroForeroG/moviles-proyecto/wiki/HU02)
+- [HU03 - Consultar el listado de artistas](https://github.com/AlejandroForeroG/moviles-proyecto/wiki/HU03)
+- [HU10 - Historia de usuario detallada](https://github.com/AlejandroForeroG/moviles-proyecto/wiki/HU10)
 
 funcionen correctamente y cumplan con los criterios de aceptación establecidos.
 
