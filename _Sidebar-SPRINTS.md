@@ -9,7 +9,7 @@
 * [Sprint 1](Sprint-1)
   * [Estrategia de pruebas](Estrategia-de-Prueba-%E2%80%90-Sprint-1)
   * [Resultado de la estrategia de pruebas](Resultados-de-la-estrategia-de-pruebas)
-  * [Gráfica de velocidad](Grafica-velocidad-1)
+  * [Gráfica de velocidad](https://github.com/AlejandroForeroG/moviles-proyecto/wiki/Grafica-velocidad-Iteraci%C3%B3n-1)
 * [Sprint 2](Sprint-2)
   * [Estrategia de pruebas](Estrategia-de-pruebas-%E2%80%90-Sprint-2)
   * [Resultado de la estrategia de pruebas](Resultados-de-la-estrategia-de-pruebas-Sprint-2)
