@@ -1,1 +1,1 @@
-### Gráfica Velocidad Iteración 1
+# Gráfica Velocidad Iteración 1
