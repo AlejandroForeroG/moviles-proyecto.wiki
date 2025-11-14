@@ -1,7 +1,7 @@
 Durante este sprint se logró cumplir de manera satisfactoria con todas las tareas planificadas, alcanzando los objetivos definidos en la primera iteración. El equipo pudo avanzar de forma ordenada, manteniendo una buena comunicación y coordinando esfuerzos para concretar las funcionalidades priorizadas. Se realizó el desarrollo de 2 historias de usuario por medio de contribuciones de todo el equipo, y revisión por cada uno de nuestros compañeros con el fin de que todos comprendiéramos el funcionamiento y que la arquitectura fuera correspondiente a los diagramas y la arquitectura propuesta.
 
 Entre los aspectos positivos, se destaca:
-* El cumplimiento de las historias de usuario más relevantes para el negocio.
+* El cumplimiento de las historias de usuario más relevantes para el sprint.
 * La correcta integración de las nuevas funcionalidades.
 * La identificación temprana de bloqueos y su resolución oportuna.
 * La colaboración entre los integrantes del equipo.
