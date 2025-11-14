@@ -15,3 +15,7 @@ A continuación se detalla los resultados obtenidos de la estrategia de pruebas.
 # Analisis Perfilamiento
 
 [Link](Analisis-Perfilamiento)
+
+# Reflexión de la iteración 1
+
+[Link](Reflexion-iteracion-1)
