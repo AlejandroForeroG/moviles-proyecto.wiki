@@ -42,8 +42,6 @@ El Database Inspector muestra los registros esperados en la tabla albums (o la t
 
 Esto coincide con el patrón visto en red: la app vuelve a solicitar el mismo contenido cuando se abre repetidamente el detalle de un mismo ítem, incrementando solicitudes, decodificación de imágenes y objetos retenidos, aun cuando la información ya fue cargada en la sesión previa.
 
-El database inspector
-
 <img width="2540" alt="image" src="https://github.com/user-attachments/assets/a95fd945-f11e-406a-8469-d41342f0084e" />
 <img width="2543" alt="image" src="https://github.com/user-attachments/assets/ed6ae2a3-4cfe-4877-abc6-cf324ce7a825" />
 <img width="2556" alt="image" src="https://github.com/user-attachments/assets/6b847a22-ba72-4d05-82c6-8979fd3d674c" />
