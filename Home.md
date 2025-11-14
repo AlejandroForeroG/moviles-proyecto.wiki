@@ -23,4 +23,4 @@
 * [Retrospectiva 2](https://drive.google.com/file/d/1RTm8PcqMLcyY1gRouCg5jri5F6Rd07Tw/view)
 
 ## Reflexión
-* [Reflexión 1](aaa)
+* [Reflexión iteración 1](https://github.com/AlejandroForeroG/moviles-proyecto/wiki/Reflexion-iteracion-1)
