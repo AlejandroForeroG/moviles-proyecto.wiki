@@ -1,0 +1,1 @@
+### Gráfica Velocidad Iteración 1
