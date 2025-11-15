@@ -10,7 +10,7 @@ Por eso, muchas horas del sprint se dedicaron en parte a:
 
 En consecuencia, la velocidad de este sprint no solo muestra cuánto avanzamos en funcionalidades, sino también cuánto invertimos en aprender. Aunque esto haga que la velocidad parezca más baja ahora, es una inversión necesaria para que en los próximos sprints podamos trabajar más rápido y con más seguridad.
 
-# Calculo
+# Cálculo
 
 ## Estimación base
 <img width="616" alt="image" src="https://github.com/user-attachments/assets/8e71a031-947e-4b7c-aabb-5bb0df65bec2" />
