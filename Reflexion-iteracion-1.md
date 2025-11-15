@@ -1,14 +1,11 @@
-Durante este sprint se logró cumplir de manera satisfactoria con todas las tareas planificadas, alcanzando los objetivos definidos en la primera iteración. El equipo pudo avanzar de forma ordenada, manteniendo una buena comunicación y coordinando esfuerzos para concretar las funcionalidades priorizadas. Se realizó el desarrollo de 2 historias de usuario por medio de contribuciones de todo el equipo, y revisión por cada uno de nuestros compañeros con el fin de que todos comprendiéramos el funcionamiento y que la arquitectura fuera correspondiente a los diagramas y la arquitectura propuesta.
+En este sprint se calculó una velocidad de: _____.
 
-Entre los aspectos positivos, se destaca:
-* El cumplimiento de las historias de usuario más relevantes para el sprint.
-* La correcta integración de las nuevas funcionalidades.
-* La identificación temprana de bloqueos y su resolución oportuna.
-* La colaboración entre los integrantes del equipo.
+Aunque se cuente con dos semanas, el resultado se vio influenciado por el tipo de tareas que hicimos. El desarrollo móvil no es un tema que todos en el equipo dominamos, y eso hace que exista una curva de aprendizaje deseada.
 
-De igual forma, se detectaron oportunidades de mejora:
-* Eficiencia en la identificación de problemas en la aplicación.
-* Asegurar mayor estándares en los tests.
-* Aumentar la comunicación interna del equipo.
+Por eso, muchas horas del sprint se dedicaron en parte a:
 
-En general, el sprint puede considerarse exitoso, ya que se alcanzaron los objetivos principales y se entregaron las tareas esperadas. Lo aprendido en este ciclo servirá para seguir refinando el proceso, mejorar la planificación y continuar incrementando la calidad de las entregas en los próximos sprints.
+* Entender las funcionalidades a aplicar en términos del desarrollo móvil.
+* Resolver problemas que fueron apareciendo al intentar hacer cosas nuevas.
+* Realizar talleres y tener espacios con el grupo para aprender y poder aplicar mejor los conocimientos.
+
+En consecuencia, la velocidad de este sprint no solo muestra cuánto avanzamos en funcionalidades, sino también cuánto invertimos en aprender. Aunque esto haga que la velocidad parezca más baja ahora, es una inversión necesaria para que en los próximos sprints podamos trabajar más rápido y con más seguridad.
