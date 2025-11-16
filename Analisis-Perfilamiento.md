@@ -46,3 +46,99 @@ Esto coincide con el patrón visto en red: la app vuelve a solicitar el mismo co
 <img width="2543" alt="image" src="https://github.com/user-attachments/assets/ed6ae2a3-4cfe-4877-abc6-cf324ce7a825" />
 <img width="2556" alt="image" src="https://github.com/user-attachments/assets/6b847a22-ba72-4d05-82c6-8979fd3d674c" />
 <img width="2560" alt="image" src="https://github.com/user-attachments/assets/63354a8b-89fa-4b7c-b877-a398c13b70aa" />
+
+
+
+# **Xiaomi Redmi Note 13 Pro**
+
+El perfilamiento se realizó sobre un dispositivo **Xiaomi Redmi Note 13 Pro**, uno de los tres objetivos de prueba, usando las herramientas **View Live Telemetry**, **Track Memory Consumption**, y el inspector de threads del Android Profiler. A diferencia del Xiaomi 13T Pro y del Samsung S21 Ultra, este dispositivo pertenece a una gama más media, lo que hace más evidente la degradación de rendimiento y la sensibilidad a picos de memoria o trabajo intensivo en el hilo principal.
+
+Esta prueba corresponde al **flujo de creación de artista**, específicamente **FINALIZAR → abrir calendario → completar formulario**, ejecutado en modo **Run** (no en debug), para observar overhead real del sistema.
+
+
+## **Memoria**
+
+En esta prueba se observa un comportamiento más estable que en la primera, con una línea base inicial cercana a los **120–140 MB**, aumentando hasta un máximo cercano a **165–180 MB** durante las interacciones más pesadas del flujo.
+
+El desglose reportado en el punto de mayor carga es aproximadamente:
+
+* **Java/Kotlin:** ~13.1 MB
+* **Native:** ~54 MB
+* **Graphics:** ~85.1 MB
+* **Stack:** ~1.6 MB
+* **Code:** ~17.6 MB
+* **Others:** ~14.5 MB
+
+La memoria total es más baja que en la prueba con el profiler completo, pero el patrón es el mismo:
+
+1. **Incrementos marcados coinciden con navegación y con la apertura del DatePicker.**
+
+2. El componente **Graphics** domina la asignación (80+ MB), señalando que la mayor carga proviene de:
+
+   * renderizado de UI,
+   * reciclaje de vistas,
+   * texturas generadas al inflar fragmentos con imágenes,
+   * y del calendario nativo, que infla decenas de sub-vistas.
+
+3. El componente **Native** permanece estable, sin evidencia de fuga, pero sí con picos cuando se navega entre pantallas con imágenes (bitmaps gestionados por librerías como Coil).
+
+El perfil muestra además **ascensos y descensos en bloques**, acompañados de ráfagas de GC (no visibles en esta vista pero consistentes con la prueba anterior). Estos GC recuperan memoria, pero **lo hacen de forma fragmentada**, manteniendo un nivel de presión constante sobre el heap cuando el calendario entra en escena.
+
+En resumen:
+La memoria es razonable para el dispositivo y no se evidencia una fuga clara, pero **la apertura del calendario y la operación de inflado de vistas generan un incremento transitorio significativo**, suficiente para producir jank visible.
+
+
+
+## **CPU y Threads**
+
+El hilo principal mantiene una carga baja (1–3 %) durante la mayor parte del flujo, pero se identifican **picos breves en los que el CPU de la app aumenta**, coincidiendo con:
+
+* creación del fragmento,
+* inflado de layouts complejos,
+* apertura del calendario,
+* validación de campos del formulario.
+
+En paralelo se observan numerosos hilos activos del sistema (62+ threads), incluyendo:
+
+* `RenderThread`,
+* `GPU completion`,
+* `ActivityHelper`,
+* hilos internos del sistema Android y librerías gráficas.
+
+Este alto número de threads no es anómalo, pero sí relevante: cuando se combina con un componente gráfico pesado (calendario) y la creación de múltiples vistas, **se incrementa la presión sobre el planificador del sistema**, haciendo al dispositivo más susceptible a pequeños bloqueos.
+
+El comportamiento del CPU refleja que **la app no está congelando el hilo principal con operaciones largas**, pero el hinchamiento temporal del pipeline de renderizado sí genera retardos visibles en pantalla.
+
+
+## **Comportamiento General del Flujo**
+
+Durante esta prueba no se presentaron ANRs explícitos, pero sí:
+
+* **caídas momentáneas en FPS**,
+* un retraso visible al abrir el DatePicker,
+* micro-congelamientos al cargar fragmentos con imágenes.
+
+En comparación con el Xiaomi 13T Pro y el Samsung S21 Ultra, el Redmi Note 13 Pro muestra **más sensibilidad a picos de Graphics**, lo que confirma que el flujo de crear artista tiene una dependencia fuerte del renderizado pesado.
+
+Esto significa que:
+
+1. **No hay una fuga de memoria**,
+2. **Sí hay un overhead excesivo en la construcción/renderizado de UI**,
+3. **El DatePicker + listas con imágenes incrementan la presión en GPU y memoria gráfica**,
+4. En gamas medias, este overhead se traduce en jank y retrasos perceptibles.
+
+<img  alt="Screenshot 2025-11-16 111826" src="https://github.com/user-attachments/assets/d652bda5-3ff7-461b-af56-dfa244f19a3f" />
+<img  alt="Screenshot 2025-11-16 111745" src="https://github.com/user-attachments/assets/de83088e-a649-4866-92ab-52ab23dae4ae" />
+
+<img  alt="Screenshot 2025-11-16 110648" src="https://github.com/user-attachments/assets/6f9a698a-fbca-4c3c-90e4-b70e6583a2d8" />
+
+## **Conclusión de esta primera prueba aislada (Run sin depuración)**
+
+La app se comporta estable en términos de memoria y CPU, pero **el patrón visual indica que el flujo de creación de artista está realizando operaciones costosas en UI**, especialmente al:
+
+* navegar entre pantallas,
+* cargar imágenes,
+* y abrir el calendario.
+
+En dispositivos como el Redmi Note 13 Pro, estos picos son **suficientes para causar ralentizaciones** incluso sin llegar a un ANR.
+
