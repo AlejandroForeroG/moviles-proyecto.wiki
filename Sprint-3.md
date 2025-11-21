@@ -18,4 +18,4 @@ A continuación se detalla los resultados obtenidos de la estrategia de pruebas.
 
 # Reflexión de la iteración 2
 
-[Link](Reflexion-iteracion-2)
+[Link](https://github.com/AlejandroForeroG/moviles-proyecto/wiki/Reflexion-iteracion-2)
