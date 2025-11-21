@@ -11,8 +11,6 @@ $$
 Velocidad = \frac{5 + 9}{2} = 7
 $$
 
----
-
 ### Justificación de la Decisión
 
 La elección de **7 puntos** se basa en un enfoque de equilibrio, considerando la fase de aprendizaje del equipo.  
