@@ -16,6 +16,6 @@ A continuación se detalla los resultados obtenidos de la estrategia de pruebas.
 
 [Link](Analisis-Perfilamiento-Sprint-3)
 
-# Reflexión de la iteración 1
+# Reflexión de la iteración 2
 
 [Link](Reflexion-iteracion-2)
