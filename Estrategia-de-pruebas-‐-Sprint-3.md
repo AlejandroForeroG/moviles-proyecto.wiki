@@ -4,6 +4,7 @@
 
 Garantizar que la funcionalidad crítica relacionada con:
 - [HU04 - Consultar la información detallada de un artista](https://github.com/AlejandroForeroG/moviles-proyecto/wiki/HU04)
+- [HU09 - Comentar un álbum](https://github.com/AlejandroForeroG/moviles-proyecto/wiki/HU09)
 
 funcione correctamente y cumpla con los criterios de aceptación establecidos.
 
@@ -256,6 +257,252 @@ Coil se emplea como biblioteca de carga de imágenes, optimizando el consumo de 
 
 **Esperado:**
 1. El estado final muestra contenido visible y loading oculto en Robolectric.
+
+### HU09 - Comentar un álbum
+
+**Objetivo HU**: El usuario puede visualizar la sección de comentarios de un álbum y crear nuevos comentarios con una calificación asociada. Los comentarios deben aparecer listados inmediatamente después del envío, el formulario debe limpiarse tras un registro exitoso y la funcionalidad debe estar disponible tanto para el rol `COLECCIONISTA` como para el rol `USUARIO`.
+
+**Tests automatizados implementados**:
+
+#### `app/src/androidTest/java/com/proyecto/uniandes/vynils/AlbumCommentInstrumentedTest.kt`
+
+**¿Qué valida?**
+
+* Que la sección de comentarios del álbum se muestra correctamente en la pantalla de detalle.
+* Que el formulario para agregar un comentario (texto, calificación y botón) es visible en el detalle del álbum.
+* Que al enviar un comentario, este se agrega y aparece en la lista de comentarios.
+* Que los comentarios ya existentes (si los hay) se visualizan en el `RecyclerView` sin errores.
+* Que un comentario con calificación asociada se registra correctamente y la sección de comentarios se muestra en la UI.
+
+#### `app/src/test/java/com/proyecto/uniandes/vynils/AlbumCommentTest.kt` (Robolectric)
+
+**¿Qué valida?**
+
+* Visibilidad del formulario de comentarios en el detalle de un álbum mediante pruebas en JVM.
+* Visualización del `RecyclerView` de comentarios en la pantalla de detalle del álbum.
+* Que al enviar un comentario este se agrega a la lista de comentarios (y el conteo de ítems aumenta).
+* Que un comentario con calificación asignada se muestra en la lista.
+* Que, después de enviar un comentario exitosamente, el campo de texto se limpia y la barra de calificación se reinicia.
+* Que es posible agregar múltiples comentarios de forma secuencial y que todos se agregan correctamente.
+* Que tanto el rol `COLECCIONISTA` como el rol `USUARIO` pueden agregar comentarios a un álbum.
+
+### Para cada test: pasos resumidos y expectativas
+
+#### `AlbumCommentInstrumentedTest.commentSectionIsDisplayedInAlbumDetail`
+
+**Pasos:**
+
+1. Guarda el usuario `COLECCIONISTA` en el repositorio de usuario.
+2. Lanza `MainActivity` mediante `ActivityScenario`.
+3. Navega al detalle del primer álbum haciendo click en el primer elemento del `RecyclerView` de álbumes (`rv_albums`).
+4. Realiza un swipe hacia arriba sobre el `NestedScrollView` de contenido (`nsv_content`) para mostrar la sección de comentarios.
+5. Verifica, con Espresso, que el `RecyclerView` de comentarios (`rv_comments`) tiene visibilidad efectiva `VISIBLE`.
+
+**Esperado:**
+
+1. La sección de comentarios del álbum se muestra correctamente en la pantalla de detalle.
+
+#### `AlbumCommentInstrumentedTest.addCommentFormIsVisibleInAlbumDetail`
+
+**Pasos:**
+
+1. Guarda el usuario `COLECCIONISTA`.
+2. Lanza `MainActivity` y navega al detalle del primer álbum.
+3. Utiliza Espresso para localizar:
+   * El campo de texto del comentario (`et_comment`).
+   * La barra de calificación (`rb_rating`).
+   * El botón de envío de comentario (`btn_submit_comment`).
+4. Realiza `scrollTo()` sobre cada uno de estos componentes.
+5. Verifica con Espresso que los tres componentes están visibles (`isDisplayed()`).
+
+**Esperado:**
+
+1. El formulario para agregar comentarios (texto, rating y botón) se muestra completo y es accesible en el detalle del álbum.
+
+#### `AlbumCommentInstrumentedTest.addCommentSuccessfullyAddsCommentToList`
+
+**Pasos:**
+
+1. Guarda el usuario `COLECCIONISTA`.
+2. Lanza `MainActivity` y navega al detalle del primer álbum.
+3. Desde `scenario.onActivity`, asigna una calificación (por ejemplo, `4f`) a la `RatingBar` (`rb_rating`).
+4. Con Espresso:
+   * Escribe el texto del comentario en `et_comment` usando `replaceText(...)` y `closeSoftKeyboard()`.
+   * Pulsa el botón `btn_submit_comment` con `click()`.
+5. Espera un corto tiempo para que la acción se procese.
+6. Busca en la UI un `TextView` con el texto exacto del comentario y verifica que se muestra (`isDisplayed()`), realizando `scrollTo()` si es necesario.
+
+**Esperado:**
+
+1. Tras enviar el formulario, el nuevo comentario aparece en la lista de comentarios del álbum.
+
+#### `AlbumCommentInstrumentedTest.existingCommentsAreDisplayedInAlbumDetail`
+
+**Pasos:**
+
+1. Guarda el usuario `USUARIO`.
+2. Lanza `MainActivity` y navega al detalle del primer álbum.
+3. Espera brevemente a que se carguen los datos.
+4. Dentro de `scenario.onActivity`, obtiene el `RecyclerView` de comentarios (`rv_comments`).
+5. Obtiene el adaptador y el `itemCount`.
+6. Verifica que el número de ítems es mayor o igual a 0 (es decir, la lista puede estar vacía o contener comentarios, pero se accede sin errores).
+
+**Esperado:**
+
+1. La lista de comentarios del álbum se carga correctamente y es accesible (no hay fallos al consultar el adaptador).
+
+#### `AlbumCommentInstrumentedTest.commentWithRatingIsDisplayedCorrectly`
+
+**Pasos:**
+
+1. Guarda el usuario `COLECCIONISTA`.
+2. Lanza `MainActivity` y navega al detalle del primer álbum.
+3. Escribe un comentario en `et_comment` usando Espresso.
+4. Interactúa con la `RatingBar` (`rb_rating`) haciendo `click()` para asignar una calificación.
+5. Pulsa el botón `btn_submit_comment` para enviar el comentario.
+6. Espera un breve tiempo.
+7. Realiza `swipeUp()` sobre `nsv_content` y verifica que:
+   * La sección de comentarios está visible.
+   * El `RecyclerView` de comentarios (`rv_comments`) se muestra.
+
+**Esperado:**
+
+1. El comentario enviado con una calificación asociada se registra correctamente y la sección de comentarios (incluyendo la lista) es visible en la pantalla de detalle.
+
+---
+
+#### (Robolectric) `AlbumCommentTest.commentFormIsVisibleInAlbumDetail`
+
+**Pasos:**
+
+1. Guarda el usuario `COLECCIONISTA` usando el `UserRepository`.
+2. Lanza `MainActivity` con `ActivityScenario.launch`.
+3. Navega al detalle del primer álbum ejecutando `navigateToAlbumDetail()` (scroll y click sobre el primer ítem de `rv_albums`).
+4. Dentro de `scenario.onActivity`, obtiene:
+   * El `EditText` del comentario (`et_comment`).
+   * La `RatingBar` (`rb_rating`).
+   * El botón (`btn_submit_comment`).
+5. Verifica que ninguno de estos componentes es nulo y que todos se encuentran visibles (`isShown`).
+
+**Esperado:**
+
+1. El formulario de comentarios se renderiza correctamente en el detalle del álbum en entorno JVM.
+
+#### (Robolectric) `AlbumCommentTest.commentsRecyclerViewIsDisplayed`
+
+**Pasos:**
+
+1. Guarda el usuario `USUARIO`.
+2. Lanza `MainActivity` y navega al detalle del primer álbum.
+3. Dentro de `scenario.onActivity`, busca el `RecyclerView` de comentarios (`rv_comments`).
+4. Verifica que el `RecyclerView` no es nulo y que está visible (`isShown`).
+
+**Esperado:**
+
+1. La lista de comentarios (`rv_comments`) se muestra correctamente en la pantalla de detalle del álbum.
+
+#### (Robolectric) `AlbumCommentTest.addCommentSuccessfullyAddsCommentToList`
+
+**Pasos:**
+
+1. Guarda el usuario `COLECCIONISTA`.
+2. Lanza `MainActivity` y navega al detalle del primer álbum.
+3. Define un texto de comentario de prueba.
+4. Dentro de `scenario.onActivity`:
+   * Asigna una calificación a la `RatingBar` (`rb_rating.rating = 4f`).
+   * Escribe el comentario en `et_comment` (`setText(...)`).
+   * Ejecuta `performClick()` sobre `btn_submit_comment`.
+5. Usa la función auxiliar `waitForCommentInRecycler(...)` para esperar hasta que el texto del comentario aparezca en algún ítem del `RecyclerView` de comentarios.
+6. Finalmente, dentro de `scenario.onActivity`, obtiene el `RecyclerView` (`rv_comments`) y verifica:
+   * Que no es nulo.
+   * Que el adaptador tiene al menos un ítem (`itemCount >= 1`).
+
+**Esperado:**
+
+1. Enviar un comentario desde el detalle del álbum agrega efectivamente un nuevo elemento a la lista de comentarios.
+
+#### (Robolectric) `AlbumCommentTest.commentWithRatingIsDisplayedCorrectly`
+
+**Pasos:**
+
+1. Guarda el usuario `COLECCIONISTA`.
+2. Lanza `MainActivity` y navega al detalle del primer álbum.
+3. Define un texto de comentario que incluye una calificación.
+4. Dentro de `scenario.onActivity`:
+   * Asigna una calificación alta a la `RatingBar` (`rating = 5f`).
+   * Escribe el comentario en `et_comment`.
+   * Pulsa `btn_submit_comment`.
+5. Utiliza `waitForCommentInRecycler(...)` para esperar hasta que el comentario con ese texto aparezca en el `RecyclerView` de comentarios.
+
+**Esperado:**
+
+1. El comentario creado con una calificación se refleja en la lista de comentarios del álbum en la prueba Robolectric.
+
+#### (Robolectric) `AlbumCommentTest.commentFormClearsAfterSuccessfulSubmission`
+
+**Pasos:**
+
+1. Guarda el usuario `COLECCIONISTA`.
+2. Lanza `MainActivity` y navega al detalle del primer álbum.
+3. Define un texto de comentario.
+4. Dentro de `scenario.onActivity`:
+   * Asigna una calificación (por ejemplo, `3f`) a la `RatingBar`.
+   * Escribe el comentario en `et_comment`.
+   * Pulsa el botón `btn_submit_comment`.
+5. Espera brevemente para permitir el procesamiento.
+6. Nuevamente dentro de `scenario.onActivity`:
+   * Verifica que el `EditText` `et_comment` quedó vacío (`text == ""`).
+   * Verifica que la `RatingBar` `rb_rating` tiene valor `0f` (rating reiniciado).
+
+**Esperado:**
+
+1. Después de un envío exitoso, el formulario de comentario se limpia: el texto se borra y la calificación se restablece a cero.
+
+#### (Robolectric) `AlbumCommentTest.multipleCommentsCanBeAdded`
+
+**Pasos:**
+
+1. Guarda el usuario `COLECCIONISTA`.
+2. Lanza `MainActivity` y navega al detalle del primer álbum.
+3. Dentro de `scenario.onActivity`, obtiene el conteo inicial de comentarios (`initialCount`) desde el adaptador de `rv_comments`.
+4. Define una lista de comentarios, por ejemplo:
+   * "Primer comentario"
+   * "Segundo comentario"
+   * "Tercer comentario"
+5. Para cada comentario en la lista:
+   * Dentro de `scenario.onActivity`, asigna una calificación incrementando (1f, 2f, 3f, ...) a `rb_rating`.
+   * Escribe el texto del comentario en `et_comment`.
+   * Pulsa `btn_submit_comment`.
+   * Llama a `waitForCommentInRecycler(...)` para asegurar que el texto aparezca en el `RecyclerView`.
+6. Luego, en un bucle con timeout, consulta repetidamente el `itemCount` del adaptador hasta que sea al menos `initialCount + número_de_comentarios` o se alcance el tiempo máximo de espera.
+7. Finalmente, en `scenario.onActivity`, verifica que:
+   * El `RecyclerView` no es nulo.
+   * El `itemCount` final es exactamente `initialCount + comments.size`.
+
+**Esperado:**
+
+1. Es posible agregar múltiples comentarios al mismo álbum de forma consecutiva.
+2. El número total de ítems en la lista de comentarios aumenta exactamente en la cantidad de comentarios nuevos agregados.
+
+#### (Robolectric) `AlbumCommentTest.commentCanBeAddedAsUsuario`
+
+**Pasos:**
+
+1. Guarda el usuario `USUARIO`.
+2. Lanza `MainActivity` y navega al detalle del primer álbum.
+3. Define un texto de comentario de usuario.
+4. Dentro de `scenario.onActivity`:
+   * Asigna una calificación a la `RatingBar` (`rb_rating.rating = 4f`).
+   * Escribe el comentario en `et_comment`.
+   * Pulsa el botón `btn_submit_comment`.
+5. Utiliza `waitForCommentInRecycler(...)` para esperar hasta que el texto del comentario aparezca en la lista.
+6. Finalmente, en `scenario.onActivity`, obtiene el `RecyclerView` de comentarios y verifica:
+   * Que no es nulo.
+   * Que el adaptador tiene al menos un ítem (`itemCount >= 1`).
+
+**Esperado:**
+
+1. El rol `USUARIO` también puede agregar comentarios sobre un álbum, y estos se reflejan correctamente en la lista de comentarios.
 
 ## TNT (Técnicas, Niveles y Tipos) de pruebas
 
