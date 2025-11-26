@@ -28,6 +28,7 @@
 
 ## Reflexión
 * [Reflexión iteración 1](https://github.com/AlejandroForeroG/moviles-proyecto/wiki/Reflexion-iteracion-1)
+* [Reflexión iteración 2](https://github.com/AlejandroForeroG/moviles-proyecto/wiki/Reflexion-iteracion-2)
 
 ## Gráficas de velocidad
 * [Gráfica de velocidad iteración 1](https://github.com/AlejandroForeroG/moviles-proyecto/wiki/Grafica-velocidad-Iteraci%C3%B3n-1)
