@@ -19,6 +19,7 @@
 * [semana 5](https://docs.google.com/document/d/1lZzMBJxDnFn1-hrGNQ__CcpIGguoNzyWkhKsmhtLGeo/edit?usp=sharing)
 * [semana 6](https://drive.google.com/file/d/1sB6utihrRj5SlI7v5Q3mb01rWlJsx2uP/view?usp=sharing)
 * [semana 7](https://drive.google.com/file/d/1sB6utihrRj5SlI7v5Q3mb01rWlJsx2uP/view?usp=sharing)
+* [semana 8](https://drive.google.com/file/d/1eQdkm5iF1bLuBQutb-rpHJjMjDtRsXX3/view)
 
 ## Retrospectivas
 * [Retrospectiva 1](https://drive.google.com/file/d/1QFk78-D80ZjKVbduw71GCt75eKRvdlkz/view)
