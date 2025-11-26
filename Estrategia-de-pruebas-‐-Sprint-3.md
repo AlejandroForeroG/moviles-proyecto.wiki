@@ -5,6 +5,7 @@
 Garantizar que la funcionalidad crítica relacionada con:
 - [HU04 - Consultar la información detallada de un artista](https://github.com/AlejandroForeroG/moviles-proyecto/wiki/HU04)
 - [HU09 - Comentar un álbum](https://github.com/AlejandroForeroG/moviles-proyecto/wiki/HU09)
+- [HU15 - Agregar un álbum a un artista](https://github.com/AlejandroForeroG/moviles-proyecto/wiki/HU15)
 
 funcione correctamente y cumpla con los criterios de aceptación establecidos.
 
@@ -503,6 +504,320 @@ Coil se emplea como biblioteca de carga de imágenes, optimizando el consumo de 
 **Esperado:**
 
 1. El rol `USUARIO` también puede agregar comentarios sobre un álbum, y estos se reflejan correctamente en la lista de comentarios.
+
+### HU15 - Agregar un álbum a un artista
+
+**Objetivo HU**: El usuario con rol `COLECCIONISTA` puede asociar nuevos álbumes a un artista desde la pantalla de detalle del artista, a través de un botón que despliega un diálogo de asociación. La pantalla debe mostrar claramente la sección de álbumes asociados, manejar el caso en el que el artista no tenga álbumes y mantener una experiencia consistente en la UI mientras se cargan los datos.
+
+**Tests automatizados implementados**:
+
+#### `app/src/androidTest/java/com/proyecto/uniandes/vynils/AsociarAlbumArtistaInstrumentedTest.kt`
+
+**¿Qué valida?**
+
+* Que el botón para asociar un álbum (`btn_associate_album`) se despliega correctamente para el rol `COLECCIONISTA` en el detalle del artista.
+* Que el diálogo para asociar un álbum se muestra correctamente (incluyendo el `spinner` de álbumes disponibles y el botón para confirmar la asociación).
+* Que el botón de asociar dentro del diálogo incrementa (o mantiene) el número de álbumes asociados al artista.
+* Que el botón de cancelar cierra el diálogo de asociación.
+* Que los álbumes asociados se visualizan en el `RecyclerView` de álbumes del artista (`rv_musician_albums`).
+* Que, al completar la asociación, el panel de carga se oculta y el proceso finaliza correctamente.
+* Que, cuando un artista no tiene álbumes asociados, se muestra un mensaje de “sin álbumes” (`tv_no_albums`) y se oculta la lista.
+
+#### `app/src/test/java/com/proyecto/uniandes/vynils/AsociarAlbumArtistaTest.kt` (Robolectric)
+
+**¿Qué valida?**
+
+* Que el botón de asociar álbum (`btn_associate_album`) se muestra en el detalle del artista para el rol `COLECCIONISTA`.
+* Que la sección de álbumes asociados (`rv_musician_albums`) existe y se inicializa correctamente.
+* Que, dependiendo de si hay álbumes o no, se muestra la lista o el mensaje de “sin álbumes” (`tv_no_albums`), pero no ambos al tiempo.
+* Que, para un artista sin álbumes, se muestra el mensaje correspondiente y se oculta el `RecyclerView` de álbumes.
+* Que el panel de carga (`loading_panel_container`) se oculta y el contenido principal (`nsv_content`) queda visible tras la carga de datos.
+* Que la información básica del artista (nombre, fecha de nacimiento, descripción) se muestra correctamente en el detalle.
+* Que el `RecyclerView` de álbumes asociados usa un `GridLayoutManager`.
+* Que se pueden ver múltiples artistas y sus álbumes de manera secuencial, volviendo a la lista entre cada navegación.
+* Que la sección de álbumes asociados tiene un título visible (`tv_albums_title`).
+
+### Para cada test: pasos resumidos y expectativas
+
+#### `AsociarAlbumArtistaInstrumentedTest.associateAlbumButtonIsDisplayedForCollector`
+
+**Pasos:**
+
+1. Guarda el usuario `COLECCIONISTA` en el repositorio (`UserRepository`).
+2. Lanza `MainActivity` con `ActivityScenario`.
+3. Navega al fragmento de artistas (`navigation_artist`) y luego al detalle del primer artista:
+   * Scroll al ítem 0 del `RecyclerView` `rv_artists`.
+   * Click en el primer artista.
+4. Espera a que cargue el detalle.
+5. Con Espresso, verifica que el botón `btn_associate_album` está visible (`isDisplayed()`).
+
+**Esperado:**
+
+1. En el detalle del artista, el rol `COLECCIONISTA` ve claramente el botón para asociar un álbum.
+
+#### `AsociarAlbumArtistaInstrumentedTest.associateButtonInDialogAssociatesAlbum`
+
+**Pasos:**
+
+1. Guarda el usuario `COLECCIONISTA`.
+2. Lanza `MainActivity` y navega al detalle del primer artista.
+3. Dentro de `scenario.onActivity`, obtiene el `RecyclerView` `rv_musician_albums` y registra el número inicial de álbumes asociados (`initialAlbumCount`).
+4. Con Espresso:
+   * Pulsa el botón `btn_associate_album` para abrir el diálogo.
+   * Espera brevemente.
+   * Verifica que el `spinner` de álbumes (`spinner_albums`) está visible.
+   * Pulsa el botón `btn_associate` dentro del diálogo.
+5. Espera unos segundos a que termine el proceso.
+6. Dentro de `scenario.onActivity`, vuelve a consultar el adaptador de `rv_musician_albums` y obtiene el nuevo número de elementos (`newAlbumCount`).
+
+**Esperado:**
+
+1. Después de confirmar la asociación, el número de álbumes asociados es mayor o igual que antes (`newAlbumCount >= initialAlbumCount`), indicando que la operación de asociación se ha ejecutado con éxito.
+
+#### `AsociarAlbumArtistaInstrumentedTest.cancelButtonClosesDialog`
+
+**Pasos:**
+
+1. Guarda el usuario `COLECCIONISTA`.
+2. Lanza `MainActivity` y navega al detalle del primer artista.
+3. Pulsa el botón `btn_associate_album` para abrir el diálogo de asociación.
+4. Espera brevemente.
+5. Pulsa el botón `btn_cancel` del diálogo.
+6. Espera un pequeño intervalo.
+7. Dentro de `scenario.onActivity`, busca un fragmento con la etiqueta `"AssociateAlbumDialog"` en el `FragmentManager`.
+
+**Esperado:**
+
+1. El diálogo se cierra correctamente y no existe ningún fragmento con la etiqueta `"AssociateAlbumDialog"` (es `null`).
+
+#### `AsociarAlbumArtistaInstrumentedTest.associatedAlbumsAreDisplayedInRecyclerView`
+
+**Pasos:**
+
+1. Guarda el usuario `COLECCIONISTA`.
+2. Lanza `MainActivity` y navega al detalle del primer artista.
+3. Con Espresso, verifica que el `RecyclerView` de álbumes asociados (`rv_musician_albums`) se muestra (`isDisplayed()`).
+
+**Esperado:**
+
+1. La lista de álbumes asociados se visualiza correctamente en la pantalla de detalle del artista.
+
+#### `AsociarAlbumArtistaInstrumentedTest.albumAssociationCompletesSuccessfully`
+
+**Pasos:**
+
+1. Guarda el usuario `COLECCIONISTA`.
+2. Lanza `MainActivity` y navega al detalle del primer artista.
+3. Dentro de `scenario.onActivity`, registra el número inicial de álbumes asociados (`initialAlbumCount`) desde `rv_musician_albums`.
+4. Con Espresso:
+   * Pulsa `btn_associate_album` para abrir el diálogo.
+   * Verifica que `spinner_albums` está visible.
+   * Pulsa el botón `btn_associate` para realizar la asociación.
+5. Espera el final del proceso.
+6. Dentro de `scenario.onActivity`:
+   * Obtiene nuevamente el `RecyclerView` `rv_musician_albums` y calcula `newAlbumCount`.
+   * Obtiene el panel de carga `loading_panel_container`.
+
+**Esperado:**
+
+1. El panel de carga (`loading_panel_container`) se encuentra oculto (`View.GONE`).
+2. El número de álbumes asociados es mayor o igual al valor inicial (`newAlbumCount >= initialAlbumCount`), confirmando la operación.
+
+#### `AsociarAlbumArtistaInstrumentedTest.noAlbumsMessageIsDisplayedWhenNoAlbumsAssociated`
+
+**Pasos:**
+
+1. Guarda el usuario `COLECCIONISTA`.
+2. Lanza `MainActivity`.
+3. Navega al fragmento de artistas (`navigation_artist`).
+4. Dentro de `scenario.onActivity`:
+   * Hace scroll hasta la posición 2 del `RecyclerView` `rv_artists`.
+   * Realiza click en el artista de índice 2.
+5. Espera a que se abra el detalle del artista.
+6. Dentro de `scenario.onActivity`:
+   * Obtiene el `TextView` `tv_no_albums`.
+   * Obtiene el `RecyclerView` `rv_musician_albums`.
+   * Si el adaptador de `rv_musician_albums` reporta 0 elementos, verifica:
+     - Que `tv_no_albums` está visible.
+     - Que `rv_musician_albums` está oculto (`View.GONE`).
+
+**Esperado:**
+
+1. Para artistas sin álbumes asociados, se muestra el mensaje de “sin álbumes” y se oculta la lista de álbumes, comunicando claramente el estado al usuario.
+
+---
+
+#### (Robolectric) `AsociarAlbumArtistaTest.associateAlbumButtonIsDisplayedForCollector`
+
+**Pasos:**
+
+1. Guarda el usuario `COLECCIONISTA`.
+2. Lanza `MainActivity` con `ActivityScenario.launch`.
+3. Navega al detalle del primer artista usando `navigateToArtistDetail(...)`:
+   * Navega al fragmento de artistas.
+   * Espera a que el `RecyclerView` de artistas (`rv_artists`) tenga elementos.
+   * Hace click en el primer artista.
+   * Espera hasta que el `NavController` apunte a `artistDetailFragment`.
+4. Usa `waitForCondition` para esperar hasta que exista el botón `btn_associate_album`.
+5. Dentro de `scenario.onActivity`, obtiene el botón y verifica:
+   * Que no es nulo.
+   * Que su visibilidad es `View.VISIBLE`.
+
+**Esperado:**
+
+1. En entorno JVM, el detalle del artista para un `COLECCIONISTA` también muestra el botón de asociar álbum.
+
+#### (Robolectric) `AsociarAlbumArtistaTest.artistDetailFragmentDisplaysAssociatedAlbumsSection`
+
+**Pasos:**
+
+1. Guarda el usuario `COLECCIONISTA`.
+2. Lanza `MainActivity` y navega al detalle del primer artista.
+3. Usa `waitForCondition` para esperar a que el `RecyclerView` de álbumes asociados (`rv_musician_albums`) exista.
+4. Espera brevemente para que termine la carga.
+5. Dentro de `scenario.onActivity`, obtiene `rv_musician_albums` y verifica que no es nulo.
+
+**Esperado:**
+
+1. La sección de álbumes asociados se encuentra inicializada en el detalle del artista.
+
+#### (Robolectric) `AsociarAlbumArtistaTest.artistWithAlbumsDisplaysAlbumsList`
+
+**Pasos:**
+
+1. Guarda el usuario `COLECCIONISTA`.
+2. Lanza `MainActivity` y navega al detalle del primer artista.
+3. Usa `waitForCondition` para esperar a que `rv_musician_albums` exista.
+4. Espera un pequeño tiempo adicional.
+5. Dentro de `scenario.onActivity`:
+   * Obtiene el `RecyclerView` `rv_musician_albums`.
+   * Obtiene el `TextView` `tv_no_albums`.
+   * Lee el número de ítems del adaptador (`albumCount`).
+   * Si `albumCount > 0`:
+     - Verifica que el `RecyclerView` está visible.
+     - Verifica que el texto de “sin álbumes” está oculto (`View.GONE`).
+   * Si `albumCount == 0`:
+     - Verifica que el mensaje de “sin álbumes” está visible.
+     - Verifica que el `RecyclerView` está oculto.
+
+**Esperado:**
+
+1. La UI se adapta correctamente tanto al caso con álbumes como al caso sin álbumes, nunca mostrando lista y mensaje simultáneamente.
+
+#### (Robolectric) `AsociarAlbumArtistaTest.artistWithoutAlbumsDisplaysNoAlbumsMessage`
+
+**Pasos:**
+
+1. Guarda el usuario `COLECCIONISTA`.
+2. Lanza `MainActivity` y navega al fragmento de artistas.
+3. Usa `waitForCondition` para esperar a que el `RecyclerView` `rv_artists` tenga elementos.
+4. Dentro de `scenario.onActivity`:
+   * Hace scroll a la posición 1 de `rv_artists`.
+   * Realiza click en el artista de índice 1.
+5. Espera hasta que el `NavController` apunte a `artistDetailFragment`.
+6. Espera un breve tiempo adicional.
+7. Dentro de `scenario.onActivity`:
+   * Obtiene `tv_no_albums` y `rv_musician_albums`.
+   * Obtiene `albumCount` desde el adaptador de `rv_musician_albums`.
+   * Si `albumCount == 0`, verifica que:
+     - `tv_no_albums` es visible.
+     - `rv_musician_albums` está oculto.
+
+**Esperado:**
+
+1. Para artistas sin álbumes, el usuario ve el mensaje de “sin álbumes” y no ve una lista vacía.
+
+#### (Robolectric) `AsociarAlbumArtistaTest.loadingPanelIsHiddenAfterDataLoads`
+
+**Pasos:**
+
+1. Guarda el usuario `COLECCIONISTA`.
+2. Lanza `MainActivity` y navega al detalle del primer artista.
+3. Espera un tiempo suficiente para la carga de datos (por ejemplo, 1500 ms).
+4. Dentro de `scenario.onActivity`, obtiene:
+   * El panel de carga `loading_panel_container`.
+   * El contenido principal `nsv_content`.
+5. Verifica:
+   * Que `loading_panel_container` tiene visibilidad `View.GONE`.
+   * Que `nsv_content` tiene visibilidad `View.VISIBLE`.
+
+**Esperado:**
+
+1. Una vez cargados los datos del artista y sus álbumes, el panel de carga se oculta y el contenido es visible.
+
+#### (Robolectric) `AsociarAlbumArtistaTest.artistDetailDisplaysCorrectArtistInformation`
+
+**Pasos:**
+
+1. Guarda el usuario `COLECCIONISTA`.
+2. Lanza `MainActivity` y navega al detalle del primer artista.
+3. Usa `waitForCondition` para esperar hasta que `tv_artist_name` tenga texto no vacío.
+4. Dentro de `scenario.onActivity`, obtiene:
+   * `tv_artist_name`
+   * `tv_birth_date`
+   * `tv_description`
+5. Verifica que:
+   * Ninguno de los textos es nulo.
+   * El nombre del artista no está en blanco.
+
+**Esperado:**
+
+1. El detalle del artista muestra información básica coherente (nombre, fecha y descripción).
+
+#### (Robolectric) `AsociarAlbumArtistaTest.albumsRecyclerViewUsesGridLayout`
+
+**Pasos:**
+
+1. Guarda el usuario `COLECCIONISTA`.
+2. Lanza `MainActivity` y navega al detalle del primer artista.
+3. Usa `waitForCondition` para esperar a que `rv_musician_albums` exista.
+4. Espera brevemente.
+5. Dentro de `scenario.onActivity`:
+   * Obtiene el `RecyclerView` `rv_musician_albums`.
+   * Verifica que no es nulo.
+   * Verifica que su `layoutManager` no es nulo y es instancia de `GridLayoutManager`.
+
+**Esperado:**
+
+1. Los álbumes asociados al artista se presentan en un grid, asegurando un layout coherente para varias portadas de álbum.
+
+#### (Robolectric) `AsociarAlbumArtistaTest.multipleArtistsCanBeViewedWithTheirAlbums`
+
+**Pasos:**
+
+1. Guarda el usuario `COLECCIONISTA`.
+2. Lanza `MainActivity` y navega al fragmento de artistas.
+3. Usa `waitForCondition` para esperar a que el `RecyclerView` `rv_artists` tenga elementos.
+4. Para `i` de 0 a 1 (dos artistas):
+   * Dentro de `scenario.onActivity`:
+     - Hace scroll hasta la posición `i`.
+     - Hace click en el artista de índice `i`.
+   * Espera hasta que el `NavController` apunte a `artistDetailFragment`.
+   * Espera brevemente.
+   * Dentro de `scenario.onActivity`:
+     - Obtiene `tv_artist_name` y verifica que no es nulo ni está en blanco.
+   * Llama a `activity.onBackPressed()` para regresar a la lista de artistas.
+   * Espera un pequeño intervalo.
+
+**Esperado:**
+
+1. Se puede navegar al detalle de múltiples artistas y ver su información (incluyendo álbumes) de forma secuencial, regresando correctamente a la lista entre cada navegación.
+
+#### (Robolectric) `AsociarAlbumArtistaTest.associatedAlbumsSectionHasCorrectTitle`
+
+**Pasos:**
+
+1. Guarda el usuario `COLECCIONISTA`.
+2. Lanza `MainActivity` y navega al detalle del primer artista.
+3. Espera brevemente para que cargue el contenido.
+4. Dentro de `scenario.onActivity`, obtiene el `TextView` `tv_albums_title`.
+5. Verifica que:
+   * No es nulo.
+   * Tiene visibilidad `View.VISIBLE`.
+
+**Esperado:**
+
+1. La sección de álbumes asociados tiene un título visible en el detalle del artista, ayudando a la claridad de la UI.
 
 ## TNT (Técnicas, Niveles y Tipos) de pruebas
 
