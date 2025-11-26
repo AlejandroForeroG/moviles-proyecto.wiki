@@ -507,7 +507,7 @@ Coil se emplea como biblioteca de carga de imágenes, optimizando el consumo de 
 
 ### HU15 - Agregar un álbum a un artista
 
-**Objetivo HU**: El usuario con rol `COLECCIONISTA` puede asociar nuevos álbumes a un artista desde la pantalla de detalle del artista, a través de un botón que despliega un diálogo de asociación. La pantalla debe mostrar claramente la sección de álbumes asociados, manejar el caso en el que el artista no tenga álbumes y mantener una experiencia consistente en la UI mientras se cargan los datos.
+**Objetivo HU**: El usuario puede asociar nuevos álbumes a un artista desde la pantalla de detalle del artista, a través de un botón que despliega un diálogo de asociación. La pantalla debe mostrar claramente la sección de álbumes asociados, manejar el caso en el que el artista no tenga álbumes y mantener una experiencia consistente en la UI mientras se cargan los datos.
 
 **Tests automatizados implementados**:
 
