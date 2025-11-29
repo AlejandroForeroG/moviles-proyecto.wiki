@@ -1,6 +1,5 @@
 
 # Samsung SM-G998U
-Claro, aquí tienes la versión modificada con un enfoque positivo, destacando la estabilidad y la capacidad de respuesta de la aplicación sobre el hardware del Xiaomi 13T Pro.
 
 # Xiaomi 13T Pro
 
