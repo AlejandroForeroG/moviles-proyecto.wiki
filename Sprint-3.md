@@ -17,9 +17,7 @@ A continuación se detalla los resultados obtenidos de la estrategia de pruebas.
 [Link](Analisis-Perfilamiento-Sprint-3)
 
 # Pruebas de reconocimiento (aleatorias y de exploración sistemática)
-[Link](Pruebas-de-reconocimiento-y-exploracion)
-
-[Link](Analisis-Perfilamiento-Sprint-3)
+[Link](Pruebas-aleatorias-y-exploracion)
 
 # Reflexión de la iteración 2
 
