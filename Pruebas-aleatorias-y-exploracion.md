@@ -1,5 +1,3 @@
-# Xiaomi 13T Pro
-
 Se ejecutó una prueba de estrés automatizada (UI Monkey) sobre el dispositivo Xiaomi 13T Pro, inyectando una secuencia de 1000 eventos pseudoaleatorios con un *throttle* (retraso) de 200ms entre acciones. La semilla de generación fue `1764435948860`.
 El objetivo fue validar la robustez de la aplicación `com.proyecto.uniandes.vynils` frente a interacciones caóticas y rápidas. El resultado general es positivo: la herramienta reporta "Monkey finished", lo que significa que la aplicación sobrevivió a la totalidad de la prueba sin sufrir cierres forzados (Crash/FC) ni bloqueos de la interfaz (ANR).
 
