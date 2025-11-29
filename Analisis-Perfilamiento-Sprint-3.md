@@ -1,6 +1,26 @@
 
 # Samsung SM-G998U
 
+
+El perfilamiento se realizó sobre un dispositivo Samsung SM-G998U (Galaxy S21 Ultra), utilizando las herramientas Track Memory Consumption, View Live Telemetry del Android Profiler, además de Database Inspector y Network Inspector. A pesar de tratarse de un dispositivo de gama alta con hardware robusto, la aplicación mantiene un comportamiento eficiente y controlado en cuanto al uso de recursos.
+
+## Memoria
+La telemetría en vivo muestra un comportamiento estable y optimizado, con un consumo de memoria que oscila entre ~150 MB y 237 MB. El análisis detallado del heap revela una gestión eficiente de las instancias, donde los componentes relacionados con comentarios (CommentAdapter, CreateCommentUseCase, etc.) muestran un patrón de asignación bajo y controlado (entre 8-40 bytes shallow size).
+Los eventos de Garbage Collection (puntos rosados) están espaciados de manera regular, indicando que el sistema está liberando memoria efectivamente sin generar pausas perceptibles. El total de 369,759 objetos asignados demuestra que, aunque la aplicación maneja múltiples componentes en memoria, lo hace de manera organizada y sin fugas evidentes. La distribución de memoria muestra una clara predominancia del heap Java (~18.4 MB) con asignaciones nativas (~107.1 MB) y gráficas (~60.2 MB) perfectamente balanceadas para soportar las operaciones de UI y renderizado de imágenes.
+
+## Network
+El inspector de red evidencia un consumo de datos extremadamente eficiente, con picos de apenas ~40 KB/s. Las llamadas a los endpoints principales (musicians, albums) retornan respuestas exitosas (código 200) con latencias muy bajas (entre 134 ms y 313 ms), garantizando una carga rápida y fluida de la información.
+El tamaño de las respuestas es razonable: 11.8 KB y 12.4 KB para musicians, 1.7-9.1 KB para albums, demostrando que el backend está entregando datos optimizados. La aplicación maneja correctamente recursos externos fallidos (código 403 en algunos PNG), previniendo que estos errores bloqueen o degraden la experiencia general. Las pruebas de conectividad a test.com (código 304) confirman un manejo adecuado del caché HTTP.
+## Base de Datos
+El Database Inspector confirma una integración sólida y funcional con Room. La tabla artists muestra 5 registros correctamente almacenados, incluyendo artistas como Rubén Blades y Test, con todos sus atributos (id, name, image, description, birthDate) persistidos correctamente.
+Esta capa de persistencia local está operando como una caché eficiente y confiable, permitiendo que la aplicación acceda a información previamente descargada sin necesidad de realizar nuevas peticiones de red. La integridad de los datos, incluyendo URLs de imágenes desde diferentes fuentes (Wikipedia, Google User Content, deeplearning.ai), demuestra que el sistema de serialización y almacenamiento funciona correctamente independientemente del origen de los recursos.
+
+<img width="2033" alt="Screenshot 2025-11-28 at 21 50 52" src="https://github.com/user-attachments/assets/71606ed0-6c81-480f-bef6-f41f10a8859f" />
+<img width="2043" alt="Screenshot 2025-11-28 at 21 52 50" src="https://github.com/user-attachments/assets/9c6791d1-6465-4b7a-b886-80cf09a270e1" />
+<img width="1970" alt="Screenshot 2025-11-28 at 21 54 29" src="https://github.com/user-attachments/assets/624af8e4-fbc6-43d0-a54e-babe711c6a7d" />
+<img width="1963" alt="Screenshot 2025-11-28 at 21 54 36" src="https://github.com/user-attachments/assets/8ed2ac1c-6b77-414e-a0c2-3a064f512d74" />
+
+
 # Xiaomi 13T Pro
 
 El perfilamiento se realizó sobre un dispositivo Xiaomi 13T Pro, utilizando las herramientas Track Memory Consumption, View Live Telemetry del Android Profiler, además de Database Inspector y Network Inspector.
