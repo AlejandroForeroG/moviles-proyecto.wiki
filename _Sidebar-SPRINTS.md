@@ -25,5 +25,6 @@
   * [Informe de micro-optimizaciones](Informe-de-micro%E2%80%90optimizaciones-con-Android-Lint-3)
   * [Analisis Perfilamiento](Analisis-Perfilamiento-Sprint-3)
   * [Pruebas de reconocimiento](Pruebas-aleatorias-y-exploracion)
+  * [Analisis de accesibilidad](Analisis-accesiblidad)
 -----------
 
